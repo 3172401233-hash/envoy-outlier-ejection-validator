@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "envoy-outlier-ejection-validator"
+version = "0.1.0"
+description = "Deterministic Envoy outlier ejection generation fencing, retry and bounded-state validator"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Feedback Task Agent" }]
+dependencies = []
+
+[project.scripts]
+envoy-outlier-ejection-validator = "envoy_outlier_ejection_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["envoy_outlier_ejection_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
